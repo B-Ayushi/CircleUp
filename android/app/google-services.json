@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "943030129202",
+    "project_id": "circleupdb",
+    "storage_bucket": "circleupdb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:943030129202:android:b06826cbb165beec93222b",
+        "android_client_info": {
+          "package_name": "com.example.circleup"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDatfG7cN_wwUgOLGS6mLTgZfAp_UsmnAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
