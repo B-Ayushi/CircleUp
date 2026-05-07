@@ -1,60 +1,243 @@
-# CircleUp Flutter App
+# CircleUp
 
-A polished Flutter application for social companion matching with:
-- Splash screen
-- Login and 2-step signup
-- Home screen with outing entry points
-- Budget outing preferences flow
-- Matching result screen
-- Firebase-backed realtime chat
-- Android host code in **Java** (not Kotlin)
+CircleUp is a Flutter + Firebase based social companion matching app that helps users find people nearby for activities, outings, chats, and shared interests.
 
-## What is production-ready here
-- Clean Flutter architecture with models, services, state, and reusable widgets
-- Form validation
-- Firebase Authentication email/password flow
-- Firestore-backed user profiles, matches, and realtime chat messages
-- Android project configured with `MainActivity.java`
-- Responsive Material 3 styling
+The app supports real-time matching, chatting, notifications, profile management, online presence, safety tools, and activity history.
 
-## What you need to do before running
-1. Install Flutter.
-2. Create a Firebase project.
-3. Enable **Authentication > Email/Password**.
-4. Enable **Cloud Firestore**.
-5. Add your Android app in Firebase.
-6. Download `google-services.json` and place it at:
-   `android/app/google-services.json`
-7. Generate Firebase options with FlutterFire CLI or replace the placeholder file:
-   - `flutterfire configure`
-8. Run:
-   ```bash
-   flutter pub get
-   flutter run
-   ```
+---
 
-## Realtime chat behavior
-The chat screen uses Firestore streams, so messages update live across devices and sessions as long as both users are using the same Firebase backend.
+# Features
 
-## Matching logic
-The current matching flow is app-side and filters users based on:
-- budget range
-- distance preference
-- age range
-- gender preference
-- activity overlap
+## Authentication
 
-For a fully scaled production launch, you would move ranking and availability logic to a backend service or Cloud Functions.
+* Firebase Authentication
+* Signup/Login flow
+* Persistent sessions
+* Logout handling
 
-## Project structure
-- `lib/screens/` UI screens
-- `lib/services/` Firebase/auth/chat/profile services
-- `lib/state/` signup and session state
-- `lib/widgets/` reusable UI pieces
-- `android/app/src/main/java/.../MainActivity.java` Java Android entry point
+## Smart Companion Matching
 
+Users can:
 
+* Select activities/interests
+* Choose budget or no-budget outings
+* Set:
 
+  * age range
+  * distance range
+  * budget
+  * gender preference
+  * preferred time/date
 
-this command to run flutter : 
-flutter run --no-enable-impeller --enable-software-rendering
+Matching is done using Firestore-based preference comparison.
+
+## Match Requests
+
+* Send match requests
+* Accept/reject requests
+* Compatibility percentage calculation
+* Match notifications
+
+## Active Activities
+
+* Ongoing companion activities
+* Multiple active activities support
+* Date/time modification requests
+* Accept/reject reschedule requests
+* Activity completion system
+
+## Chat System
+
+* Real-time chat using Firestore streams
+* Chat list screen
+* Last message preview
+* Sender/receiver fixes
+* Typing-ready architecture
+* Online presence support
+
+## Notifications System
+
+Bell icon notification center with:
+
+* Match request notifications
+* Match accepted notifications
+* Activity completed notifications
+* Date/time request notifications
+* Date/time accepted/rejected notifications
+* New message notifications
+* Unread notification count badge
+
+## Profile System
+
+* Editable profile
+* Username
+* Bio
+* Age
+* Gender
+* Upload profile picture
+
+Profile photos are stored directly in Firestore using Base64 for simplified setup.
+
+## Online Presence
+
+* Online status
+* Last seen tracking
+* Automatic offline update on logout
+
+## Safety Features
+
+* Report user
+* Block user
+* Realtime block detection
+
+## History
+
+* Completed activities history
+* Companion details
+* Activity details
+* Persistent activity records
+
+---
+
+# Tech Stack
+
+## Frontend
+
+* Flutter
+* Provider State Management
+
+## Backend
+
+* Firebase Authentication
+* Cloud Firestore
+* Firebase Storage (partially integrated)
+
+## Architecture
+
+* Service-based architecture
+* Realtime Firestore streams
+* Provider-based session management
+
+---
+
+# Project Structure
+
+```text
+lib/
+ ├── models/
+ ├── screens/
+ ├── services/
+ ├── state/
+ ├── widgets/
+ ├── theme.dart
+ └── main.dart
+```
+
+---
+
+# Firebase Collections Used
+
+```text
+profiles
+matchPreferences
+matchRequests
+chatRooms
+activeActivities
+notifications
+reports
+blockedUsers
+presence
+```
+
+---
+
+# Setup Instructions
+
+## 1. Clone Repository
+
+```bash
+git clone <your-repo-url>
+cd circleup
+```
+
+## 2. Install Dependencies
+
+```bash
+flutter pub get
+```
+
+## 3. Configure Firebase
+
+Create your Firebase project and run:
+
+```bash
+flutterfire configure
+```
+
+Enable:
+
+* Authentication
+* Firestore Database
+
+## 4. Run App
+
+```bash
+flutter run
+```
+
+---
+
+# Firestore Rules (Development)
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+```
+
+---
+
+# Current Functional Modules
+
+## Fully Working
+
+* Authentication
+* Matchmaking
+* Match Requests
+* Notifications
+* Current Activities
+* Activity History
+* Real-time Chat
+* Chat List
+* Online Presence
+* Blocking & Reporting
+* Profile Photo Upload
+* Profile Editing
+
+---
+
+# Future Improvements
+
+Potential future additions:
+
+* Push notifications (FCM)
+* Voice notes
+* Media sharing
+* Typing indicators
+* Group activities
+* AI-based match scoring
+* Social companion feed
+* Event creation system
+* Admin moderation panel
+
+---
+
+# Developer Notes
+
+* Firebase Storage upgrade was avoided by storing compressed profile images in Firestore.
+* Matching now uses `matchPreferences` collection instead of old signup prefere
